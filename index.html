@@ -101,7 +101,6 @@
             letter-spacing: 1px;
             transition: 0.3s;
         }
-        .btn-submit:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
         #dashboard-container { display: none; width: 100%; }
         
@@ -134,7 +133,6 @@
             min-height: 100vh;
             box-sizing: border-box;
             width: calc(100% - 280px);
-            transition: 0.3s;
         }
 
         .page-view { display: none; animation: fadeIn 0.4s ease; }
@@ -145,33 +143,31 @@
         .balance-hero { border-left: 6px solid var(--accent); }
         .balance-val { font-size: 38px; font-weight: 800; color: var(--primary); margin: 10px 0; font-family: 'JetBrains Mono', monospace; }
 
-        .table-wrapper { background: white; border-radius: 12px; border: 1px solid #eee; overflow: hidden; }
-        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        th { background: #f8f9fa; padding: 15px; text-align: left; font-size: 11px; color: #777; border-bottom: 1px solid #eee; text-transform: uppercase; }
-        td { padding: 18px 15px; border-bottom: 1px solid #eee; font-size: 13px; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+        /* Mobile Responsive Table */
+        .table-wrapper { background: white; border-radius: 12px; border: 1px solid #eee; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; min-width: 320px; table-layout: auto; }
+        th { background: #f8f9fa; padding: 12px 10px; text-align: left; font-size: 10px; color: #777; border-bottom: 1px solid #eee; text-transform: uppercase; }
+        td { padding: 12px 10px; border-bottom: 1px solid #eee; font-size: 12px; vertical-align: top; word-break: break-word; }
         
         .amt-pos { color: var(--success); font-weight: 700; text-align: right; }
-        .amt-neg { color: var(--danger); font-weight: 700; text-align: right; }
         .amt-pending { color: #f59f00; font-weight: 700; text-align: right; }
-        .details { display: block; font-size: 11px; color: #999; margin-top: 5px; font-family: 'JetBrains Mono', monospace; line-height: 1.4; white-space: normal; }
+        .details { display: block; font-size: 10px; color: #999; margin-top: 4px; font-family: 'JetBrains Mono', monospace; line-height: 1.3; }
         .subtotal-row { background: #fdf9f2; font-weight: 700; color: var(--primary); }
 
         .notif-row { background: var(--warning-bg) !important; }
-        .notif-content { color: #856404; font-size: 12px; font-weight: 600; line-height: 1.6; border-left: 4px solid var(--warning-border); padding: 15px; }
+        .notif-content { color: #856404; font-size: 11px; font-weight: 600; line-height: 1.5; border-left: 4px solid var(--warning-border); padding: 12px; }
 
         .error-banner { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; border: 1px solid #f5c6cb; margin-bottom: 25px; display: none; font-weight: 700; }
 
         @media (max-width: 768px) {
-            .sidebar { width: 100%; height: 70px; bottom: 0; top: auto; display: flex; padding-top: 0; justify-content: space-around; position: fixed; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); align-items: center; }
+            .sidebar { width: 100%; height: 70px; bottom: 0; top: auto; display: flex; padding-top: 0; justify-content: space-around; position: fixed; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); align-items: center; flex-direction: row; }
             .sidebar-brand { display: none; }
-            .sidebar-item { flex: 1; text-align: center; justify-content: center; font-size: 10px; flex-direction: column; border-left: none; border-top: 4px solid transparent; padding: 10px 0; margin-top: 0 !important; }
+            .sidebar-item { flex: 1; text-align: center; justify-content: center; font-size: 9px; flex-direction: column; border-left: none; border-top: 4px solid transparent; padding: 5px 0; margin-top: 0 !important; height: 100%; }
             .sidebar-item.active { border-top-color: var(--accent); border-left: none; background: none; }
-            .main-view { margin-left: 0; padding: 20px; padding-bottom: 100px; width: 100%; }
-            .balance-val { font-size: 28px; }
-            table { table-layout: auto; }
-            th:nth-child(1), td:nth-child(1) { width: 80px; }
-            td { padding: 12px 8px; font-size: 12px; }
-            .details { word-break: break-all; }
+            .main-view { margin-left: 0; padding: 15px; padding-bottom: 100px; width: 100%; }
+            .balance-val { font-size: 26px; }
+            th { padding: 8px 5px; font-size: 9px; }
+            td { padding: 10px 5px; font-size: 11px; }
         }
     </style>
 </head>
@@ -207,7 +203,6 @@
 
 <section id="dashboard-container">
     <div class="sidebar">
-        <div class="sidebar-brand">HARMONIIE</div>
         <div class="sidebar-item active" id="nav-synth" onclick="navigateTo('synth')">Synthèse</div>
         <div class="sidebar-item" id="nav-vire" onclick="navigateTo('vire')">Virement</div>
         <div class="sidebar-item" id="nav-cont" onclick="navigateTo('cont')">Contact</div>
@@ -216,33 +211,33 @@
 
     <div class="main-view">
         <div id="page-synth" class="page-view active">
-            <h1 style="margin-top:0; font-size: 24px;">Bonjour, M. Raphael Fraikin</h1>
+            <h1 style="margin-top:0; font-size: 22px;">Bonjour, M. Raphael Fraikin</h1>
             
             <div class="card balance-hero">
-                <span style="font-size: 12px; font-weight: 700; color: #888;">SOLDE TOTAL ESTIMÉ (HOLDING & CRYPTO)</span>
+                <span style="font-size: 11px; font-weight: 700; color: #888;">SOLDE TOTAL ESTIMÉ (HOLDING & CRYPTO)</span>
                 <div class="balance-val">58 537,00 €</div>
             </div>
 
-            <div class="table-wrapper card" style="padding:0;">
-                <div style="padding:20px; font-weight:800; border-bottom:1px solid #eee; background:#fafafa; color:var(--primary);">Historique des Transactions & Statuts</div>
+            <div class="table-wrapper">
+                <div style="padding:15px; font-weight:800; border-bottom:1px solid #eee; background:#fafafa; color:var(--primary); font-size: 14px;">Détail des Opérations</div>
                 <table>
                     <thead>
-                        <tr><th style="width:25%;">Date</th><th style="width:45%;">Libellé / Référence</th><th style="width:30%; text-align:right;">Montant</th></tr>
+                        <tr><th style="width:20%;">Date</th><th style="width:50%;">Libellé / Réf.</th><th style="width:30%; text-align:right;">Montant</th></tr>
                     </thead>
                     <tbody>
                         <tr class="notif-row"><td colspan="3"><div class="notif-content"><strong>ACTION REQUISE :</strong> Marge de maintenance de 25% requise (14 635,00 EUR) pour débloquer la pleine disponibilité des fonds.</div></td></tr>
                         
                         <tr><td>25/06/2026</td><td>Échange de crypto-monnaies détenues<span class="details">Liquidation du portefeuille vers compte courant</span></td><td class="amt-pos">58 537,00 €</td></tr>
                         
-                        <tr><td>11/06/2026</td><td>Transfert vers Contrat Intelligent : 0xf32aF0E...6B95<span class="details">Statut : Statut Validateur APPROUVÉ</span></td><td class="amt-pos">+2.100000 ETH<br><small>(2 973,14 EUR)</small></td></tr>
+                        <tr><td>11/06/2026</td><td>Transfert vers Contrat Intelligent : 0xf32aF0E...6B95<span class="details">Statut : Statut Validateur APPROUVÉ</span></td><td class="amt-pos" style="color:var(--success);">+2.100000 ETH<br><small>(2 973,14 EUR)</small></td></tr>
                         
                         <tr><td>08/06/2026</td><td>Mise à jour du Solde Disponible<span class="details">Statut : Demande de Statut Validateur</span></td><td class="amt-pending">+15.535333 ETH</td></tr>
                         
-                        <tr><td>05/06/2026</td><td>Transfert vers Contrat Intelligent : 0xf32aF0E...6B95<span class="details">Statut : Frais de Gaz Payés</span></td><td class="amt-pos">+2 020,58 EUR</td></tr>
+                        <tr><td>05/06/2026</td><td>Transfert vers Contrat Intelligent : 0xf32aF0E...6B95<span class="details">Statut : Frais de Gaz Payés</span></td><td class="amt-pos" style="color:var(--success);">+2 020,58 EUR</td></tr>
 
                         <tr><td>03/06/2026</td><td>Transfert sortant - 0xf43027E...F26A<span class="details">Statut : EN ATTENTE - Demande de Frais de Gaz</span></td><td class="amt-pending">+13.336473 ETH</td></tr>
 
-                        <tr><td>12/05/2026</td><td>En cours - 0xf43027E5d5Bd7Bb6d8B33b53CF493E00B13fF26A<span class="details">Demande de frais de gaz</span></td><td class="amt-pending">+2 350,59 USDT</td></tr>
+                        <tr><td>12/05/2026</td><td>En cours - 0xf43027E...F26A<span class="details">Demande de frais de gaz</span></td><td class="amt-pending">+2 350,59 USDT</td></tr>
 
                         <tr class="subtotal-row"><td colspan="2">SOLDE ESTIMÉ TOTAL</td><td style="text-align:right;">58 537,00 €</td></tr>
                     </tbody>
@@ -269,7 +264,7 @@
                 <p>Assistance Prioritaire Gestion Privée</p>
                 <div style="background:var(--primary); color:white; padding:30px; border-radius:12px; margin-top:20px;">
                     <span style="font-size:11px; color:var(--accent); font-weight:700;">E-MAIL DIRECT</span><br>
-                    <a href="mailto:banking@harmoniesasgroup.com" style="color:white; text-decoration:none; font-size:18px; font-family:'JetBrains Mono';">banking@harmoniesasgroup.com</a>
+                    <a href="mailto:banking@harmoniesasgroup.com" style="color:white; text-decoration:none; font-size:16px; font-family:'JetBrains Mono';">banking@harmoniesasgroup.com</a>
                 </div>
                 <p style="font-size:12px; color:#999; margin-top:20px;">Réponse garantie sous 2 heures (Lun-Ven)</p>
             </div>
@@ -297,7 +292,8 @@
         document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
         document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
         document.getElementById('page-' + pageId).classList.add('active');
-        document.getElementById('nav-' + pageId).classList.add('active');
+        const activeNav = Array.from(document.querySelectorAll('.sidebar-item')).find(item => item.getAttribute('onclick').includes(pageId));
+        if(activeNav) activeNav.classList.add('active');
         window.scrollTo(0, 0);
     }
 </script>
