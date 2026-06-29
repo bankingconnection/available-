@@ -146,14 +146,14 @@
         .balance-val { font-size: 38px; font-weight: 800; color: var(--primary); margin: 10px 0; font-family: 'JetBrains Mono', monospace; }
 
         .table-wrapper { background: white; border-radius: 12px; border: 1px solid #eee; overflow: hidden; }
-        table { width: 100%; border-collapse: collapse; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
         th { background: #f8f9fa; padding: 15px; text-align: left; font-size: 11px; color: #777; border-bottom: 1px solid #eee; text-transform: uppercase; }
-        td { padding: 18px 15px; border-bottom: 1px solid #eee; font-size: 13px; vertical-align: top; }
+        td { padding: 18px 15px; border-bottom: 1px solid #eee; font-size: 13px; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
         
-        .amt-pos { color: var(--success); font-weight: 700; text-align: right; white-space: nowrap; }
-        .amt-neg { color: var(--danger); font-weight: 700; text-align: right; white-space: nowrap; }
-        .amt-pending { color: #f59f00; font-weight: 700; text-align: right; white-space: nowrap; }
-        .details { display: block; font-size: 11px; color: #999; margin-top: 5px; font-family: 'JetBrains Mono', monospace; line-height: 1.4; }
+        .amt-pos { color: var(--success); font-weight: 700; text-align: right; }
+        .amt-neg { color: var(--danger); font-weight: 700; text-align: right; }
+        .amt-pending { color: #f59f00; font-weight: 700; text-align: right; }
+        .details { display: block; font-size: 11px; color: #999; margin-top: 5px; font-family: 'JetBrains Mono', monospace; line-height: 1.4; white-space: normal; }
         .subtotal-row { background: #fdf9f2; font-weight: 700; color: var(--primary); }
 
         .notif-row { background: var(--warning-bg) !important; }
@@ -162,13 +162,15 @@
         .error-banner { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; border: 1px solid #f5c6cb; margin-bottom: 25px; display: none; font-weight: 700; }
 
         @media (max-width: 768px) {
-            .sidebar { width: 100%; height: 70px; bottom: 0; top: auto; display: flex; padding-top: 0; justify-content: space-around; position: fixed; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
+            .sidebar { width: 100%; height: 70px; bottom: 0; top: auto; display: flex; padding-top: 0; justify-content: space-around; position: fixed; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); align-items: center; }
             .sidebar-brand { display: none; }
-            .sidebar-item { flex: 1; text-align: center; justify-content: center; font-size: 10px; flex-direction: column; border-left: none; border-top: 4px solid transparent; padding: 0; }
+            .sidebar-item { flex: 1; text-align: center; justify-content: center; font-size: 10px; flex-direction: column; border-left: none; border-top: 4px solid transparent; padding: 10px 0; margin-top: 0 !important; }
             .sidebar-item.active { border-top-color: var(--accent); border-left: none; background: none; }
             .main-view { margin-left: 0; padding: 20px; padding-bottom: 100px; width: 100%; }
             .balance-val { font-size: 28px; }
-            td { padding: 12px 8px; }
+            table { table-layout: auto; }
+            th:nth-child(1), td:nth-child(1) { width: 80px; }
+            td { padding: 12px 8px; font-size: 12px; }
             .details { word-break: break-all; }
         }
     </style>
@@ -209,7 +211,7 @@
         <div class="sidebar-item active" id="nav-synth" onclick="navigateTo('synth')">Synthèse</div>
         <div class="sidebar-item" id="nav-vire" onclick="navigateTo('vire')">Virement</div>
         <div class="sidebar-item" id="nav-cont" onclick="navigateTo('cont')">Contact</div>
-        <div class="sidebar-item" onclick="location.reload()" style="color:var(--danger); margin-top: auto;">Déconnexion</div>
+        <div class="sidebar-item" onclick="location.reload()" style="color:var(--danger);">Quitter</div>
     </div>
 
     <div class="main-view">
@@ -225,7 +227,7 @@
                 <div style="padding:20px; font-weight:800; border-bottom:1px solid #eee; background:#fafafa; color:var(--primary);">Historique des Transactions & Statuts</div>
                 <table>
                     <thead>
-                        <tr><th>Date</th><th>Libellé / Référence</th><th style="text-align:right;">Montant</th></tr>
+                        <tr><th style="width:25%;">Date</th><th style="width:45%;">Libellé / Référence</th><th style="width:30%; text-align:right;">Montant</th></tr>
                     </thead>
                     <tbody>
                         <tr class="notif-row"><td colspan="3"><div class="notif-content"><strong>ACTION REQUISE :</strong> Marge de maintenance de 25% requise (14 635,00 EUR) pour débloquer la pleine disponibilité des fonds.</div></td></tr>
@@ -234,11 +236,11 @@
                         
                         <tr><td>11/06/2026</td><td>Transfert vers Contrat Intelligent : 0xf32aF0E...6B95<span class="details">Statut : Statut Validateur APPROUVÉ</span></td><td class="amt-pos">+2.100000 ETH<br><small>(2 973,14 EUR)</small></td></tr>
                         
-                        <tr><td>08/06/2026</td><td>Mise à jour du Solde Disponible<span class="details">Statut : Demande de Statut Validateur</span></td><td class="amt-pending">15.535333 ETH</td></tr>
+                        <tr><td>08/06/2026</td><td>Mise à jour du Solde Disponible<span class="details">Statut : Demande de Statut Validateur</span></td><td class="amt-pending">+15.535333 ETH</td></tr>
                         
                         <tr><td>05/06/2026</td><td>Transfert vers Contrat Intelligent : 0xf32aF0E...6B95<span class="details">Statut : Frais de Gaz Payés</span></td><td class="amt-pos">+2 020,58 EUR</td></tr>
 
-                        <tr><td>03/06/2026</td><td>Transfert sortant - 0xf43027E5d5Bd7Bb6d8B33b53CF493E00B13fF26A<span class="details">Statut : EN ATTENTE - Demande de Frais de Gaz</span></td><td class="amt-pending">+13.336473 ETH</td></tr>
+                        <tr><td>03/06/2026</td><td>Transfert sortant - 0xf43027E...F26A<span class="details">Statut : EN ATTENTE - Demande de Frais de Gaz</span></td><td class="amt-pending">+13.336473 ETH</td></tr>
 
                         <tr><td>12/05/2026</td><td>En cours - 0xf43027E5d5Bd7Bb6d8B33b53CF493E00B13fF26A<span class="details">Demande de frais de gaz</span></td><td class="amt-pending">+2 350,59 USDT</td></tr>
 
